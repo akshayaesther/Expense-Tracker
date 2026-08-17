@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+/* Enable dark: prefix using data-theme attribute */
+@variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ─── Design Tokens ──────────────────────────────────────────── */
+:root {
+  --bg-gradient-1: #FBD5DD;
+  --bg-gradient-2: #BFDCF2;
+  --bg-gradient-3: #FCE8CF;
+  --bg-base: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg-gradient-1: rgba(90, 30, 45, 0.55);
+  --bg-gradient-2: rgba(25, 50, 85, 0.50);
+  --bg-gradient-3: rgba(90, 60, 20, 0.45);
+  --bg-base: #1A1410;
+}
+
+/* ─── Global Styles ──────────────────────────────────────────── */
+html {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 20%, var(--bg-gradient-1) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, var(--bg-gradient-2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, var(--bg-gradient-3) 0%, transparent 55%),
+    var(--bg-base);
+  background-attachment: fixed;
+  color: #2B2420;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+[data-theme="dark"] body {
+  color: #F0E6DC;
+}
+
+.font-display { font-family: 'Fraunces', serif; }
+.font-mono    { font-family: 'IBM Plex Mono', monospace; }
+
+/* ─── Skeleton Shimmer ───────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 223, 209, 0.6) 25%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(232, 223, 209, 0.6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(60, 45, 30, 0.7) 25%,
+    rgba(80, 60, 40, 0.9) 50%,
+    rgba(60, 45, 30, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ─── Spin animation for buttons ────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin { animation: spin 0.75s linear infinite; }
+
+/* ─── Page transition ────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ─── Scrollbar (Webkit) ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #E8DFD1;
+  border-radius: 99px;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #4A3D30;
+}
+
+/* ─── Range Input ────────────────────────────────────────────── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
