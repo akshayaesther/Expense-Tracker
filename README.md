@@ -188,14 +188,14 @@ npm run dev
 ```bash
 | Method | Endpoint | Description |
 
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Login and receive JWT |
-| PUT | `/api/auth/budget` | Update monthly budget |
-| GET | `/api/expenses` | Get all expenses (auth required) |
-| POST | `/api/expenses` | Create a new expense |
-| PUT | `/api/expenses/:id` | Update an expense |
-| DELETE | `/api/expenses/:id` | Delete an expense |
-| GET | `/api/expenses/summary` | Get spending summary by category |
+| POST | /api/auth/register | Register a new user |
+| POST | /api/auth/login | Login and receive JWT |
+| PUT | /api/auth/budget | Update monthly budget |
+| GET | /api/expenses | Get all expenses (auth required) |
+| POST | /api/expenses | Create a new expense |
+| PUT | /api/expenses/:id | Update an expense |
+| DELETE | /api/expenses/:id | Delete an expense |
+| GET | /api/expenses/summary | Get spending summary by category |
 ```
 
 ## 🗺️ Roadmap / Planned Improvements
